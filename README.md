@@ -85,6 +85,14 @@ python gen.py
 wget -O gen.py https://raw.githubusercontent.com/bluekms/yt-dlp-batch-gen/main/gen.py
 ```
 
+## yt-dlp를 최신으로 올렸는데도 `Only images are available for download`, `Requested format is not available` 로 전부 실패한다
+오래된 gen.py입니다. 예전 gen.py는 Termux 모드에서 `--extractor-args youtube:player_client=android` 를 `-l` 없이 만든 모든 명령에 붙였습니다. 유튜브가 android 클라이언트에 SABR 전용 스트리밍을 적용한 뒤로는 이 옵션이 붙어 있으면 yt-dlp 버전과 상관없이 영상과 오디오 포맷을 받지 못합니다. gen.py를 다시 받은 뒤 `python gen.py` 를 다시 실행하세요.
+```
+wget -O gen.py https://raw.githubusercontent.com/bluekms/yt-dlp-batch-gen/main/gen.py
+grep -c player_client gen.py
+```
+마지막 줄이 `0` 이면 새 gen.py입니다.
+
 
 # 옵션
 ## --order N
