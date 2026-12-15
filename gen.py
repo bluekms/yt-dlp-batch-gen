@@ -62,14 +62,11 @@ if os.path.exists(output_file):
     os.remove(output_file)
 
 # 공통 옵션 구성
-# - Termux: IPv4 강제(-4) + 안드로이드 클라이언트 우회(--extractor-args ...)
+# - Termux: IPv4 강제(-4)
 # - Windows: 기본값
 common_opts = []
 if not is_windows:
     common_opts += ['-4']
-    # android client 는 다중 오디오(더빙) 트랙을 노출하지 않으므로 -l 지정 시 제외
-    if not lang:
-        common_opts += ['--extractor-args', 'youtube:player_client=android']
 else:
     # 원하면 IPv4 강제하고 싶으면 주석 해제
     # common_opts += ['-4']
